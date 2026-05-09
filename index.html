@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Intelligence Group — Workflow Automation Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111210;
+    --ink-mid: #444440;
+    --ink-light: #888882;
+    --paper: #F7F5F0;
+    --paper-warm: #EFEDE6;
+    --accent: #1B4D3E;
+    --accent-light: #E8F0ED;
+    --danger: #8B1A1A;
+    --danger-light: #FDECEA;
+    --gold: #8B6914;
+    --gold-light: #FBF3DC;
+    --rule: #D8D5CC;
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 800px; margin: 0 auto; padding-bottom: 80px; }
+
+  /* HEADER */
+  .header {
+    background: var(--accent);
+    padding: 52px 60px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute; right: -60px; top: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .header::before {
+    content: '';
+    position: absolute; right: 60px; bottom: -80px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .header-eyebrow {
+    font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: rgba(255,255,255,0.45);
+    margin-bottom: 18px;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px; line-height: 1.12;
+    color: #fff; max-width: 520px; margin-bottom: 20px;
+  }
+  .header-title em { font-style: italic; color: rgba(255,255,255,0.65); }
+  .header-sub {
+    font-size: 14px; color: rgba(255,255,255,0.55);
+    max-width: 460px; line-height: 1.65;
+  }
+  .header-meta {
+    margin-top: 36px; display: flex; gap: 36px; align-items: center;
+    flex-wrap: wrap;
+  }
+  .header-meta-item { font-size: 13px; color: rgba(255,255,255,0.5); }
+  .header-meta-item strong {
+    display: block; font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.09em;
+    color: rgba(255,255,255,0.28); margin-bottom: 3px; font-weight: 400;
+  }
+
+  /* BODY */
+  .body { padding: 0 60px; }
+  .section { padding: 44px 0; border-bottom: 1px solid var(--rule); }
+  .section:last-child { border-bottom: none; }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--ink-light);
+    margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+
+  /* ALERT BANNER */
+  .alert {
+    background: var(--danger-light);
+    border: 1px solid #E8BEBE;
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 28px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .alert-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .alert-title {
+    font-size: 14px; font-weight: 500; color: var(--danger);
+    margin-bottom: 6px;
+  }
+  .alert-body { font-size: 13px; color: #6B2020; line-height: 1.6; }
+
+  /* QUOTE */
+  .quote-block {
+    background: var(--gold-light);
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 24px;
+  }
+  .quote-block p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px; color: var(--ink);
+    line-height: 1.55; font-style: italic;
+  }
+  .quote-block cite {
+    display: block; font-size: 12px;
+    color: var(--ink-light); margin-top: 10px; font-style: normal;
+  }
+
+  /* PROBLEM GRID */
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .problem-card {
+    background: var(--paper-warm);
+    border-radius: 10px; padding: 18px 16px;
+  }
+  .problem-card-icon { font-size: 20px; margin-bottom: 10px; }
+  .problem-card-title {
+    font-size: 13px; font-weight: 500;
+    color: var(--ink); margin-bottom: 5px;
+  }
+  .problem-card-desc { font-size: 12px; color: var(--ink-mid); line-height: 1.5; }
+
+  /* COST ROW */
+  .cost-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .cost-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 10px; padding: 22px 18px; text-align: center;
+  }
+  .cost-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px; color: var(--accent); line-height: 1; margin-bottom: 8px;
+  }
+  .cost-label { font-size: 12px; color: var(--ink-mid); line-height: 1.45; }
+  .cost-note { font-size: 11px; color: var(--ink-light); margin-top: 5px; }
+
+  /* LOXO SECTION */
+  .loxo-intro {
+    font-size: 14px; color: var(--ink-mid); line-height: 1.7;
+    margin-bottom: 24px; max-width: 640px;
+  }
+  .loxo-intro strong { color: var(--ink); font-weight: 500; }
+
+  .loxo-compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .loxo-col {
+    border-radius: 10px; padding: 20px 18px;
+  }
+  .loxo-col.native { background: #F0F0EE; border: 1px solid var(--rule); }
+  .loxo-col.custom { background: var(--accent-light); border: 1px solid #C2D8CF; }
+  .loxo-col-label {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-light); margin-bottom: 14px; font-weight: 500;
+  }
+  .loxo-col.custom .loxo-col-label { color: var(--accent); }
+  .loxo-items { display: flex; flex-direction: column; gap: 8px; }
+  .loxo-item {
+    font-size: 12px; color: var(--ink-mid);
+    display: flex; align-items: flex-start; gap: 8px; line-height: 1.45;
+  }
+  .loxo-item.missing { color: var(--ink-light); }
+  .loxo-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    margin-top: 5px; flex-shrink: 0;
+  }
+  .loxo-dot.grey { background: #BBBBBB; }
+  .loxo-dot.green { background: var(--accent); }
+
+  /* MODULES */
+  .solution-intro {
+    font-size: 14px; color: var(--ink-mid); line-height: 1.7;
+    margin-bottom: 28px; max-width: 620px;
+  }
+  .solution-intro strong { color: var(--ink); font-weight: 500; }
+  .modules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .module {
+    background: var(--accent-light);
+    border-radius: 10px; padding: 20px 18px; position: relative;
+  }
+  .module-num {
+    position: absolute; top: 14px; right: 16px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px; color: rgba(27,77,62,0.1); line-height: 1;
+  }
+  .module-title {
+    font-size: 13px; font-weight: 500;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  .module-points { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .module-points li {
+    font-size: 12px; color: var(--ink-mid);
+    padding-left: 14px; position: relative; line-height: 1.45;
+  }
+  .module-points li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--accent); font-size: 11px;
+  }
+
+  /* EMAIL CAMPAIGN SECTION */
+  .email-box {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 12px; padding: 28px;
+    display: grid; grid-template-columns: 1fr auto; gap: 28px;
+    align-items: center;
+  }
+  .email-box-title {
+    font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 8px;
+  }
+  .email-box-desc { font-size: 13px; color: var(--ink-mid); line-height: 1.6; }
+  .email-stats { display: flex; flex-direction: column; gap: 12px; }
+  .email-stat {
+    background: var(--accent-light); border-radius: 8px;
+    padding: 12px 16px; text-align: center; min-width: 110px;
+  }
+  .email-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px; color: var(--accent); line-height: 1; margin-bottom: 4px;
+  }
+  .email-stat-label { font-size: 10px; color: var(--ink-light); line-height: 1.3; }
+
+  /* VS HIRE */
+  .vs-box {
+    background: var(--paper-warm); border-radius: 12px;
+    padding: 28px; display: grid;
+    grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center;
+  }
+  .vs-col-title {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--ink-light); margin-bottom: 16px;
+  }
+  .vs-items { display: flex; flex-direction: column; gap: 9px; }
+  .vs-item {
+    font-size: 13px; color: var(--ink-mid);
+    display: flex; align-items: flex-start; gap: 8px; line-height: 1.45;
+  }
+  .vs-item.bad { color: #AAAAAA; text-decoration: line-through; }
+  .vs-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .vs-dot.green { background: var(--accent); }
+  .vs-dot.red { background: #C0392B; }
+  .vs-divider {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--ink-light); text-align: center; font-style: italic;
+  }
+
+  /* PROOF */
+  .proof-card {
+    background: var(--accent); border-radius: 12px; padding: 28px;
+    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start;
+  }
+  .proof-label {
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-bottom: 10px;
+  }
+  .proof-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px; color: #fff; line-height: 1.55;
+    font-style: italic; margin-bottom: 12px;
+  }
+  .proof-cite { font-size: 12px; color: rgba(255,255,255,0.45); }
+  .proof-stats { display: flex; flex-direction: column; gap: 12px; }
+  .proof-stat {
+    text-align: center; background: rgba(255,255,255,0.09);
+    border-radius: 8px; padding: 12px 10px; min-width: 120px;
+  }
+  .proof-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; color: #fff; line-height: 1; margin-bottom: 4px;
+  }
+  .proof-stat-label { font-size: 10px; color: rgba(255,255,255,0.4); line-height: 1.3; }
+
+  /* STEPS */
+  .steps-row { display: flex; gap: 0; position: relative; }
+  .steps-row::before {
+    content: ''; position: absolute; top: 20px; left: 20px; right: 20px;
+    height: 1px; background: var(--rule); z-index: 0;
+  }
+  .step { flex: 1; text-align: center; position: relative; z-index: 1; padding: 0 10px; }
+  .step-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--paper); border: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px; font-size: 13px; font-weight: 500; color: var(--ink-mid);
+  }
+  .step-circle.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .step-desc { font-size: 11px; color: var(--ink-light); line-height: 1.4; }
+
+  /* FOOTER */
+  .footer {
+    margin: 44px 60px 0; padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-left { display: flex; align-items: center; gap: 14px; }
+  .footer-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent); display: flex; align-items: center;
+    justify-content: center; color: #fff; font-size: 14px; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .footer-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .footer-title { font-size: 12px; color: var(--ink-light); margin-top: 1px; }
+  .footer-links { font-size: 11px; color: var(--ink-light); margin-top: 2px; }
+  .footer-links a { color: var(--ink-light); text-decoration: none; }
+  .footer-cta {
+    background: var(--accent); color: #fff;
+    font-size: 13px; font-weight: 500;
+    padding: 11px 24px; border-radius: 6px;
+    text-decoration: none; letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 36px 28px 32px; }
+    .body { padding: 0 28px; }
+    .problem-grid, .cost-row, .modules, .loxo-compare { grid-template-columns: 1fr; }
+    .vs-box, .email-box, .proof-card { grid-template-columns: 1fr; }
+    .footer { margin: 32px 28px 0; }
+    .steps-row { flex-direction: column; gap: 20px; }
+    .steps-row::before { display: none; }
+  }
+</style>
+<link type="text/css" rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-eyebrow">Prepared for Search Intelligence Group · May 2026</div>
+    <h1 class="header-title">Loxo does a lot.<br><em>This fills everything it doesn't.</em></h1>
+    <p class="header-sub">A custom automation layer built specifically for SIG — extending Loxo with everything your team needs but can't get out of the box, plus full email campaigns, reporting, and follow-up sequences running on autopilot.</p>
+    <div class="header-meta">
+      <div class="header-meta-item"><strong>Prepared by</strong>Hira Khan · Bilivine</div>
+      <div class="header-meta-item"><strong>Firm</strong>Search Intelligence Group</div>
+      <div class="header-meta-item"><strong>Team</strong>7 people · 15 active searches</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- COST OF INACTION — the "you're cooked" section -->
+    <div class="section">
+      <div class="section-label">What staying manual is actually costing SIG</div>
+
+      <div class="alert">
+        <div class="alert-icon">⚠️</div>
+        <div>
+          <div class="alert-title">Every week without automation is a week of revenue left on the table</div>
+          <div class="alert-body">With 15 active searches running simultaneously and no automated follow-up, candidate sequences, or campaign infrastructure — SIG is competing against firms that have all of this running in the background 24/7. The gap compounds every single week.</div>
+        </div>
+      </div>
+
+      <div class="cost-row">
+        <div class="cost-card">
+          <div class="cost-number">15+</div>
+          <div class="cost-label">Active searches running simultaneously</div>
+          <div class="cost-note">Each one needs tracking, follow-up, outreach — all manual today</div>
+        </div>
+        <div class="cost-card">
+          <div class="cost-number">~$90k</div>
+          <div class="cost-label">Annual cost of one analytics hire</div>
+          <div class="cost-note">The alternative SIG was considering — before this conversation</div>
+        </div>
+        <div class="cost-card">
+          <div class="cost-number">0</div>
+          <div class="cost-label">Automated workflows currently live</div>
+          <div class="cost-note">Every touchpoint manually handled — every campaign built by hand</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THE SITUATION -->
+    <div class="section">
+      <div class="section-label">What we heard on the call</div>
+      <div class="quote-block">
+        <p>"The team loves Loxo — but it doesn't have everything we need. No one is putting data in, not even myself. The campaigns aren't productive. There's too much manual effort."</p>
+        <cite>— Marie Bernardino, Managing Partner, SIG · Discovery call, May 2026</cite>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-card-icon">📋</div>
+          <div class="problem-card-title">Loxo sits empty</div>
+          <div class="problem-card-desc">Recruiters aren't logging activity. Nothing to report because nothing is captured.</div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-card-icon">📤</div>
+          <div class="problem-card-title">Campaigns falling flat</div>
+          <div class="problem-card-desc">Outreach sequences break down. Manual effort means follow-ups don't happen.</div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-card-icon">📊</div>
+          <div class="problem-card-title">No pipeline visibility</div>
+          <div class="problem-card-desc">Leadership can't see where searches stand, recruiter activity, or what's moving.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOXO EXTENSION -->
+    <div class="section">
+      <div class="section-label">Loxo + everything it's missing</div>
+      <p class="loxo-intro">
+        Your team loves Loxo — and that's the right foundation. <strong>The problem isn't Loxo. It's what Loxo can't do natively.</strong> Here's exactly what gets added on top of what you already have.
+      </p>
+      <div class="loxo-compare">
+        <div class="loxo-col native">
+          <div class="loxo-col-label">What Loxo gives you out of the box</div>
+          <div class="loxo-items">
+            <div class="loxo-item"><span class="loxo-dot green"></span>ATS pipeline and job tracking</div>
+            <div class="loxo-item"><span class="loxo-dot green"></span>Candidate and client CRM</div>
+            <div class="loxo-item"><span class="loxo-dot green"></span>Basic email outreach tools</div>
+            <div class="loxo-item"><span class="loxo-dot green"></span>Resume parsing and storage</div>
+            <div class="loxo-item missing"><span class="loxo-dot grey"></span>Automated data capture from recruiter activity</div>
+            <div class="loxo-item missing"><span class="loxo-dot grey"></span>Reporting dashboard without paying per seat</div>
+            <div class="loxo-item missing"><span class="loxo-dot grey"></span>Multi-touch email campaign sequences</div>
+            <div class="loxo-item missing"><span class="loxo-dot grey"></span>Candidate follow-up automation post-submission</div>
+            <div class="loxo-item missing"><span class="loxo-dot grey"></span>Cross-system integrations (Stripe, QBO, Google)</div>
+          </div>
+        </div>
+        <div class="loxo-col custom">
+          <div class="loxo-col-label">What Bilivine adds on top</div>
+          <div class="loxo-items">
+            <div class="loxo-item"><span class="loxo-dot green"></span>Loxo keeps itself updated — no manual data entry</div>
+            <div class="loxo-item"><span class="loxo-dot green"></span>Live reporting dashboard — admin access, zero extra seats</div>
+            <div class="loxo-item"><span class="loxo-dot green"></span>Full email campaign sequences built and scheduled for you</div>
+            <div class="loxo-item"><span class="loxo-dot green"></span>Candidate follow-ups fire automatically — Day 1, 5, 12</div>
+            <div class="loxo-item"><span class="loxo-dot green"></span>Connects Loxo to your other tools — everything in sync</div>
+            <div class="loxo-item"><span class="loxo-dot green"></span>Custom to SIG's workflow — not a generic template</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMAIL CAMPAIGNS -->
+    <div class="section">
+      <div class="section-label">Email campaigns — fully handled</div>
+      <div class="email-box">
+        <div>
+          <div class="email-box-title">Campaign strategy, build, and execution — included</div>
+          <div class="email-box-desc">
+            Most recruiting firms buy campaign tools and then spend weeks figuring out how to use them. With SIG, Bilivine builds and manages the full email campaign infrastructure — candidate outreach sequences, client nurture campaigns, and follow-up flows — all personalised at scale, all tracked automatically inside Loxo.<br><br>
+            No copy-paste outreach. No "did I follow up on this?" No more campaigns that go nowhere because the manual effort was too high.
+          </div>
+        </div>
+        <div class="email-stats">
+          <div class="email-stat">
+            <div class="email-stat-num">3×</div>
+            <div class="email-stat-label">more touchpoints without extra manual effort</div>
+          </div>
+          <div class="email-stat">
+            <div class="email-stat-num">100%</div>
+            <div class="email-stat-label">tracked inside Loxo automatically</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL SOLUTION MODULES -->
+    <div class="section">
+      <div class="section-label">Everything that gets built for SIG</div>
+      <p class="solution-intro">
+        This isn't a generic automation package. Every module is <strong>built specifically for SIG's workflow</strong> — your team size, your Loxo setup, your searches.
+      </p>
+      <div class="modules">
+        <div class="module">
+          <div class="module-num">01</div>
+          <div class="module-title">Loxo auto data capture</div>
+          <ul class="module-points">
+            <li>Activity logged automatically when recruiters take action</li>
+            <li>No manual entry — Loxo stays populated and searchable</li>
+            <li>Full search history visible to leadership at all times</li>
+          </ul>
+        </div>
+        <div class="module">
+          <div class="module-num">02</div>
+          <div class="module-title">Reporting dashboard (no extra seat)</div>
+          <ul class="module-points">
+            <li>Live pipeline view pulled via Loxo API every morning</li>
+            <li>Admin and leadership access — zero extra licence cost</li>
+            <li>Placement metrics, recruiter activity, revenue pipeline</li>
+          </ul>
+        </div>
+        <div class="module">
+          <div class="module-num">03</div>
+          <div class="module-title">Candidate follow-up sequences</div>
+          <ul class="module-points">
+            <li>Day 1 submission confirmation fires automatically</li>
+            <li>Day 5 interview prep note — personalised per search</li>
+            <li>Day 12 warm check-in — keeps candidates engaged</li>
+          </ul>
+        </div>
+        <div class="module">
+          <div class="module-num">04</div>
+          <div class="module-title">Email campaigns — built and run for you</div>
+          <ul class="module-points">
+            <li>Multi-touch outreach sequences for candidates and clients</li>
+            <li>Personalised at scale — no copy-paste, no manual sending</li>
+            <li>Results tracked automatically — you see what works</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- VS HIRE -->
+    <div class="section">
+      <div class="section-label">Automation vs. hiring someone</div>
+      <div class="vs-box">
+        <div>
+          <div class="vs-col-title">Hiring an analytics / ops person</div>
+          <div class="vs-items">
+            <div class="vs-item bad"><span class="vs-dot red"></span>$75–95k salary every year</div>
+            <div class="vs-item bad"><span class="vs-dot red"></span>3–4 months to hire and onboard</div>
+            <div class="vs-item bad"><span class="vs-dot red"></span>Still needs systems built around them</div>
+            <div class="vs-item bad"><span class="vs-dot red"></span>Headcount that grows with overhead</div>
+            <div class="vs-item bad"><span class="vs-dot red"></span>Can't run 24/7 or handle email campaigns automatically</div>
+          </div>
+        </div>
+        <div class="vs-divider">vs</div>
+        <div>
+          <div class="vs-col-title">Automation system by Bilivine</div>
+          <div class="vs-items">
+            <div class="vs-item"><span class="vs-dot green"></span>One-time setup fee + low monthly maintenance</div>
+            <div class="vs-item"><span class="vs-dot green"></span>Running within 2–3 weeks of kickoff</div>
+            <div class="vs-item"><span class="vs-dot green"></span>Built specifically around SIG's Loxo workflow</div>
+            <div class="vs-item"><span class="vs-dot green"></span>Scales with your searches — no extra cost</div>
+            <div class="vs-item"><span class="vs-dot green"></span>Runs campaigns, follow-ups, and reporting 24/7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROOF -->
+    <div class="section">
+      <div class="section-label">Proof it works</div>
+      <div class="proof-card">
+        <div>
+          <div class="proof-label">Case study — Pepperflakes HR Solutions</div>
+          <div class="proof-quote">"We were drowning in manual screening and follow-ups. Now the system handles it and we focus on the conversations that actually close placements."</div>
+          <div class="proof-cite">Debasmita Routray · HR Consultant, Pepperflakes HR Solutions</div>
+        </div>
+        <div class="proof-stats">
+          <div class="proof-stat">
+            <div class="proof-stat-num">60%</div>
+            <div class="proof-stat-label">reduction in manual ops time</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-stat-num">3×</div>
+            <div class="proof-stat-label">more candidate touchpoints without extra effort</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEXT STEPS -->
+    <div class="section">
+      <div class="section-label">What happens next</div>
+      <div class="steps-row">
+        <div class="step">
+          <div class="step-circle done">✓</div>
+          <div class="step-title">Discovery call</div>
+          <div class="step-desc">SIG's workflow mapped and understood</div>
+        </div>
+        <div class="step">
+          <div class="step-circle done">✓</div>
+          <div class="step-title">This one-pager</div>
+          <div class="step-desc">Shared with the full SIG team</div>
+        </div>
+        <div class="step">
+          <div class="step-circle">3</div>
+          <div class="step-title">Team call</div>
+          <div class="step-desc">20 mins to align on scope and questions</div>
+        </div>
+        <div class="step">
+          <div class="step-circle">4</div>
+          <div class="step-title">Build begins</div>
+          <div class="step-desc">Live within 2–3 weeks of kickoff</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <div class="footer-avatar">HK</div>
+      <div>
+        <div class="footer-name">Hira Khan · CEO & Founder, Bilivine</div>
+        <div class="footer-title">AI Automation Expert · Scale Without Increasing Headcount</div>
+        <div class="footer-links">
+          <a href="mailto:automations.inquiry@gmail.com">automations.inquiry@gmail.com</a>
+          &nbsp;·&nbsp;
+          <a href="https://linkedin.com/in/hira-the-khan">linkedin.com/in/hira-the-khan</a>
+        </div>
+      </div>
+    </div>
+    <a class="footer-cta" href="mailto:automations.inquiry@gmail.com">Let's move forward →</a>
+  </div>
+
+</div>
+<script type="text/javascript" src="js/script.js"></script>
+</body>
+</html>
+
